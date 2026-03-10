@@ -59,8 +59,20 @@ ENV/
 env.bak/
 venv.bak/
 
-# Agent directory
-.agent/
+# Agent directory - ignore everything by default, then whitelist specific subdirs
+.agent/**
+
+# Allow .agent/rules (and all its contents)
+!.agent/rules/
+!.agent/rules/**
+
+# Allow .agent/skills numbered subdirs (e.g. 01_xxx, 02_xxx, ...)
+!.agent/skills/
+!.agent/skills/??_*/
+!.agent/skills/??_*/**
+
+# Explicitly exclude skills library (not for repo)
+.agent/skills/skills/
 
 # User settings
 .vat_extractor_settings.json
